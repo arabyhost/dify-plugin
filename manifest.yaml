@@ -10,7 +10,7 @@ icon: icon.png
 repo: https://github.com/arabyhost/dify-plugin
 contact: support@arabyhost.com
 tags:
-  - devtools
+  - search
   - business
 resource:
   memory: 268435456

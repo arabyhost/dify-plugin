@@ -7,7 +7,7 @@ identity:
     en_US: Facts about Arab country domains, and domain checks and DNS records for ArabyHost resellers.
   icon: icon.png
   tags:
-    - devtools
+    - search
     - business
 credentials_for_provider:
   api_key:
