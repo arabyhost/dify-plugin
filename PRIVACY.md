@@ -7,6 +7,6 @@ This plugin sends requests only to ArabyHost, at `https://arabyhost.com` and `ht
   names, a page number, or the type, host and value of a DNS record.
 - What comes back: public facts about country domains, or the names, prices and DNS records of your own account.
 - The plugin itself does not collect, store or log any user data. Dify stores the key as an encrypted credential.
-- ArabyHost keeps the changes you make in your account under its privacy policy: https://arabyhost.com/en/privacy/
+- ArabyHost keeps the changes you make in your account under its privacy policy: https://arabyhost.com/en/legal/privacy/
 
 Contact: support@arabyhost.com

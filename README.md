@@ -42,7 +42,7 @@ record can be added again, but the site or the mail behind it stops until then.
 ## Connection requirements
 
 - Outbound HTTPS to `arabyhost.com` for the country data and to `panel.arabyhost.com` for the reseller tools.
-- A reseller key for the reseller tools: 120 calls a minute for each account, 60 of them name checks.
+- A reseller API key for the reseller tools: 120 calls a minute for each account, 60 of them name checks.
   A key can be limited to your own server addresses, and you can delete it at any time.
 - DNS tools work on names that use ArabyHost's DNS records. A name with its own nameservers answers `dns_not_active`.
 
