@@ -99,8 +99,8 @@ class PluginTest(unittest.TestCase):
         self.assertEqual(SEEN[0][1:3], ("/data/eg.json", None))
         self.assertEqual(len(self.run_tool(ArabCountryDomainsTool, {})[0]["data"]), 2)
         with self.assertRaisesRegex(client.ArabyHostError, "not an Arab country domain"):
-            self.run_tool(ArabCountryDomainsTool, {"tld": "../x"})
-        self.assertEqual(SEEN[0][1], "/data/..%2Fx.json")
+            self.run_tool(ArabCountryDomainsTool, {"tld": "a/../x"})
+        self.assertEqual(SEEN[0][1], "/data/a%2F..%2Fx.json")
 
     def test_check_domains(self):
         _, said = self.run_tool(CheckDomainsTool, {"domains": "Free.com, taken.com\nslow.com"})
