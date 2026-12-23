@@ -1,13 +1,15 @@
 """Runs every tool through the Dify SDK against a small server that stands in for ArabyHost."""
 
 import json
+import os
 import sys
 import threading
 import unittest
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
-import yaml
+from dify_plugin import DifyPluginEnv
+from dify_plugin.core.plugin_registration import PluginRegistration
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -138,12 +140,17 @@ class PluginTest(unittest.TestCase):
             self.run_tool(ListDnsRecordsTool, {"domain": "moved.com"})
         self.assertEqual(len(SEEN), 1)
 
-    def test_every_file_named_in_the_yaml_exists(self):
-        provider = yaml.safe_load((ROOT / "provider/arabyhost.yaml").read_text())
-        for path in provider["tools"]:
-            tool = yaml.safe_load((ROOT / path).read_text())
-            self.assertTrue((ROOT / tool["extra"]["python"]["source"]).is_file())
-            self.assertEqual(Path(path).stem, tool["identity"]["name"])
+    def test_the_sdk_loads_the_whole_plugin(self):
+        """The same loading as in Dify: every yaml file is checked and every class is found."""
+        before = os.getcwd()
+        os.chdir(ROOT)
+        try:
+            loaded = PluginRegistration(DifyPluginEnv())
+        finally:
+            os.chdir(before)
+        self.assertEqual(loaded.configuration.name, "arabyhost")
+        for name in "arab_country_domains check_domains list_domains list_dns_records add_dns_record delete_dns_record".split():
+            self.assertIsNotNone(loaded.get_tool_cls("arabyhost", name), name)
 
 
 if __name__ == "__main__":
