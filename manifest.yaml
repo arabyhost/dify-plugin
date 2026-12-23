@@ -1,0 +1,37 @@
+version: 0.0.1
+type: plugin
+author: arabyhost
+name: arabyhost
+label:
+  en_US: ArabyHost Domains
+description:
+  en_US: Look up the registry, WHOIS server and DNSSEC state of 37 Arab country domains, free and without a key. ArabyHost domain resellers can also check names and manage DNS records.
+icon: icon.png
+repo: https://github.com/arabyhost/dify-plugin
+contact: support@arabyhost.com
+tags:
+  - devtools
+  - business
+resource:
+  memory: 268435456
+  permission: {}
+network:
+  domains:
+    - arabyhost.com
+    - panel.arabyhost.com
+plugins:
+  tools:
+    - provider/arabyhost.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: 1.0.0
+created_at: 2026-12-23T06:00:00Z
+privacy: PRIVACY.md
+verified: false

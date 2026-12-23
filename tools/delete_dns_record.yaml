@@ -1,0 +1,31 @@
+identity:
+  name: delete_dns_record
+  author: arabyhost
+  label:
+    en_US: "Delete DNS Record"
+description:
+  human:
+    en_US: "Delete one DNS record by its id and leave the others as they are."
+  llm: "Delete one DNS record of a domain by the id that list_dns_records gives. Confirm with the person first."
+parameters:
+  - name: domain
+    type: string
+    required: true
+    label:
+      en_US: "Domain"
+    human_description:
+      en_US: "A domain in your reseller account, such as example.com."
+    llm_description: "The domain name, for example example.com."
+    form: llm
+  - name: record_id
+    type: string
+    required: true
+    label:
+      en_US: "Record id"
+    human_description:
+      en_US: "The id from List DNS Records."
+    llm_description: "The record id from list_dns_records."
+    form: llm
+extra:
+  python:
+    source: tools/delete_dns_record.py

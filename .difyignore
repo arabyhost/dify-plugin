@@ -1,0 +1,15 @@
+.git/
+.github/
+.gitignore
+.difyignore
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+tests/
+*.difypkg
+LICENSE

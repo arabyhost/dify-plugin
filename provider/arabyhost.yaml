@@ -1,0 +1,32 @@
+identity:
+  author: arabyhost
+  name: arabyhost
+  label:
+    en_US: ArabyHost Domains
+  description:
+    en_US: Facts about Arab country domains, and domain checks and DNS records for ArabyHost resellers.
+  icon: icon.png
+  tags:
+    - devtools
+    - business
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: false
+    label:
+      en_US: ArabyHost domain reseller key (optional)
+    placeholder:
+      en_US: ahdp_...
+    help:
+      en_US: Leave it empty to use Arab Country Domains alone. The other tools need a key from your ArabyHost reseller account.
+    url: https://arabyhost.com/en/domain-reseller/docs/
+tools:
+  - tools/arab_country_domains.yaml
+  - tools/check_domains.yaml
+  - tools/list_domains.yaml
+  - tools/list_dns_records.yaml
+  - tools/add_dns_record.yaml
+  - tools/delete_dns_record.yaml
+extra:
+  python:
+    source: provider/arabyhost.py

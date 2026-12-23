@@ -1,0 +1,22 @@
+identity:
+  name: list_dns_records
+  author: arabyhost
+  label:
+    en_US: "List DNS Records"
+description:
+  human:
+    en_US: "Read the DNS records of one of your domains."
+  llm: "Read the DNS records of one domain in the reseller account. Every record has an id, needed to delete it."
+parameters:
+  - name: domain
+    type: string
+    required: true
+    label:
+      en_US: "Domain"
+    human_description:
+      en_US: "A domain in your reseller account, such as example.com."
+    llm_description: "The domain name, for example example.com."
+    form: llm
+extra:
+  python:
+    source: tools/list_dns_records.py

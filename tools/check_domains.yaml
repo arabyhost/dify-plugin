@@ -1,0 +1,22 @@
+identity:
+  name: check_domains
+  author: arabyhost
+  label:
+    en_US: "Check Domains"
+description:
+  human:
+    en_US: "See whether names can be registered, with your reseller price. Up to 50 at a time."
+  llm: "Check whether domain names can be registered and read the reseller price. It never registers anything."
+parameters:
+  - name: domains
+    type: string
+    required: true
+    label:
+      en_US: "Domains"
+    human_description:
+      en_US: "One name or several, separated by commas or spaces."
+    llm_description: "One or more full domain names separated by commas, at most 50."
+    form: llm
+extra:
+  python:
+    source: tools/check_domains.py

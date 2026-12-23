@@ -1,0 +1,22 @@
+identity:
+  name: arab_country_domains
+  author: arabyhost
+  label:
+    en_US: "Arab Country Domains"
+description:
+  human:
+    en_US: "Who runs an Arab country domain such as .eg, .sa or .ae, its WHOIS server, name servers and DNSSEC state. Free, no key."
+  llm: "Facts about the country domains of the 22 Arab states, Arabic-script ones included: registry, website, WHOIS server, RDAP address, name servers and DNSSEC. Give one ending for its details, or leave it empty for all 37."
+parameters:
+  - name: tld
+    type: string
+    required: false
+    label:
+      en_US: "Ending"
+    human_description:
+      en_US: "One ending, such as eg, sa or xn--wgbh1c. Empty lists all 37."
+    llm_description: "The ending without its dot, such as eg or sa. Empty for all."
+    form: llm
+extra:
+  python:
+    source: tools/arab_country_domains.py

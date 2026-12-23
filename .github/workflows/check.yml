@@ -1,0 +1,48 @@
+name: check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  plugin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt
+      - name: Tools against a stand-in server
+        run: python -m unittest discover -s tests -v
+      - name: The country data against the live, free API
+        run: |
+          python - <<'PY'
+          from tools.arab_country_domains import ArabCountryDomainsTool
+          for m in ArabCountryDomainsTool.from_credentials({}).invoke({"tld": "eg"}):
+              print(m.message)
+          PY
+      - name: Package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download -R langgenius/dify-plugin-daemon --pattern dify-plugin-linux-amd64 --dir /tmp
+          chmod +x /tmp/dify-plugin-linux-amd64
+          v=$(yq .version manifest.yaml); n=$(yq .name manifest.yaml)
+          find . -name __pycache__ -prune -exec rm -rf {} +
+          mkdir -p /tmp/out && /tmp/dify-plugin-linux-amd64 plugin package "$PWD" -o "/tmp/out/$n-$v.difypkg"
+          unzip -l "/tmp/out/$n-$v.difypkg"
+      - name: The marketplace's own validator
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh repo clone langgenius/dify-marketplace-toolkit /tmp/toolkit -- --depth 1 -q
+          python /tmp/toolkit/validator/validate-difypkg.py /tmp/out/*.difypkg --output-dir /tmp/report
+          cat /tmp/report/summary.md
+      - uses: actions/upload-artifact@v6
+        with:
+          name: difypkg
+          path: /tmp/out/*.difypkg

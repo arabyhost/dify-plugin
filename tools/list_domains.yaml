@@ -1,0 +1,22 @@
+identity:
+  name: list_domains
+  author: arabyhost
+  label:
+    en_US: "List Domains"
+description:
+  human:
+    en_US: "List the domains of your reseller account with their state, end date and name servers."
+  llm: "List the domains in the reseller account: status, expiry date, name servers and lock, 50 a page."
+parameters:
+  - name: page
+    type: number
+    required: false
+    label:
+      en_US: "Page"
+    human_description:
+      en_US: "The page number. Each page holds 50 names."
+    llm_description: "Page number, 1 when left out."
+    form: llm
+extra:
+  python:
+    source: tools/list_domains.py
